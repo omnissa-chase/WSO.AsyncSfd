@@ -32,7 +32,7 @@ Wso.AsyncSfd/
 `AsyncSfd.cmd` is configured as the UEM application installer command:
 
 ```
-AsyncSfd.cmd  Id:Office  setup.exe  /configure  config.xml
+..\AsyncSfd.cmd  Id:Office  setup.exe  /configure  config.xml
 ```
 
 | Argument | Description |
