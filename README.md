@@ -1,6 +1,6 @@
 # Wso.AsyncSfd
 
-Asynchronous application-install supervisor for the **VMware Workspace ONE (AirWatch)** management platform.
+Asynchronous application-install supervisor for the **Omnissa Workspace ONE (AirWatch)** management platform.
 
 During device onboarding, Workspace ONE UEM waits synchronously for every app install to finish before proceeding. Long-running installers (Office, Visual Studio, large LOB apps) frequently cause onboarding to time out and fail. **AsyncSfd** breaks that deadlock:
 
