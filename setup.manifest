@@ -1,0 +1,24 @@
+{"Modules":[
+	{"Name":"AsyncSFD",
+	 "Version":"26.3",
+	 "Build":"5",
+	 "AppCacheLocation":"C:\\ProgramData\\AirWatchMDM\\AppDeploymentCache",
+	 "InstallLocation":"C:\\ProgramData\\AirWatch\\Extensions\\AsyncInstaller",
+	 "Manifest":[
+		{"CopyFiles":[
+			{"From":".\\AsyncSfd\\AsyncSfd.cmd","Destination":"$AppCacheLocation"},
+			{"From":".\\AsyncSfd\\AsyncSfd.ps1","Destination":"$InstallLocation"},
+			{"From":".\\AsyncSfd\\AsyncSfd_Monitor.ps1","Destination":"$InstallLocation"}
+		]},
+		{"CreateTask":{
+			"Name":"AsyncSfd Monitor",
+			"Path":"\\AirWatch MDM\\",
+			"PSFile":"$InstallLocation\\AsyncSfd_Monitor.ps1",
+			"TriggerType":"AtStartup,Repetition",
+			"TaskInterval":5,
+			"AutoStart":false
+		}}
+	  ]
+	}
+  ]
+}
