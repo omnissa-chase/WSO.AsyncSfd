@@ -1,0 +1,10 @@
+2026-10-30 09:01:15 [VERBOSE] ====== Starting installation: AsyncSFD ======
+2026-10-30 09:01:15 [VERBOSE] Previous version detected: 
+2026-10-30 09:01:15 [VERBOSE] Step 1 [CopyFiles] - AsyncSFD
+2026-10-30 09:01:15 [VERBOSE] CopyFiles: 'AsyncSfd.cmd' -> 'C:\ProgramData\AirWatchMDM\AppDeploymentCache'
+2026-10-30 09:01:15 [VERBOSE] CopyFiles: 'AsyncSfd.ps1' -> 'C:\ProgramData\AirWatch\Extensions\AsyncInstaller'
+2026-10-30 09:01:15 [VERBOSE] CopyFiles: 'AsyncSfd_Monitor.ps1' -> 'C:\ProgramData\AirWatch\Extensions\AsyncInstaller'
+2026-10-30 09:01:15 [VERBOSE] Step 2 [CreateTask] - AsyncSFD
+2026-10-30 09:01:15 [VERBOSE] Registering task 'AsyncSfd Monitor' at '\AirWatch MDM\'.
+2026-10-30 09:01:17 [VERBOSE] Registered scheduled task: \AirWatch MDM\AsyncSfd Monitor
+2026-10-30 09:01:17 [VERBOSE] ====== Completed installation: AsyncSFD ======

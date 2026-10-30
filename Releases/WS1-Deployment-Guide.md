@@ -13,10 +13,10 @@
 
 ```
 BEFORE:  setup.exe /configure config.xml
-AFTER:   AsyncSfd.cmd  Id:MyAppName  setup.exe  /configure  config.xml
+AFTER:   ..\AsyncSfd.cmd  Id:MyAppName  setup.exe  /configure  config.xml
 ```
 
-During normal (non-onboarding) use, `AsyncSfd.cmd` passes straight through and runs the installer synchronously — behaviour is identical to before. During onboarding it detaches the installer to the background and returns `0` immediately so UEM can keep going.
+During normal (non-onboarding) use, `..\AsyncSfd.cmd` passes straight through and runs the installer synchronously — behaviour is identical to before. During onboarding it detaches the installer to the background and returns `0` immediately so UEM can keep going.
 
 ---
 
@@ -120,7 +120,7 @@ No additional requirement scripts are needed.
 
 > **Onboarding use-case:** If this is being deployed as part of the onboarding sequence,
 > assign it with **Auto** delivery and place it early in the dependency chain so the
-> `AsyncSfd Monitor` scheduled task is registered before any app that uses `AsyncSfd.cmd`.
+> `AsyncSfd Monitor` scheduled task is registered before any app that uses `..\AsyncSfd.cmd`.
 
 ---
 
@@ -134,7 +134,7 @@ Add **AsyncSfd** as a **dependency** on every app that uses the wrapper. UEM wil
 
 ### 3b. Update the install command
 
-In the target app's UEM entry, prepend `AsyncSfd.cmd  Id:APPFRIENDLYNAME` to the existing install command:
+In the target app's UEM entry, prepend `..\AsyncSfd.cmd  Id:APPFRIENDLYNAME` to the existing install command:
 
 | | Example |
 |---|---|
@@ -143,7 +143,7 @@ In the target app's UEM entry, prepend `AsyncSfd.cmd  Id:APPFRIENDLYNAME` to the
 
 `APPFRIENDLYNAME` becomes the registry sub-key used for async status tracking. Use a short, unique, no-spaces name (e.g. `Office365`, `AdobeAcrobat`, `CompanyVPN`).
 
-> `AsyncSfd.cmd` lives in the **AppDeploymentCache root** — it will be found automatically because UEM sets the working directory to the app's cache folder when running the install command.
+> `AsyncSfd.cmd` is deployed to the **AppDeploymentCache root** — one folder above each app's own cache subfolder. UEM sets the working directory to the app's subfolder, so the call always uses `..\ ` to reach it.
 
 ### 3c. Add the OR detection rule
 
@@ -164,12 +164,12 @@ Replace `APPFRIENDLYNAME` with the same identifier used in the install command (
 
 ```
 During onboarding:
-  AsyncSfd.cmd exits 0 immediately
+  ..\AsyncSfd.cmd exits 0 immediately
   Registry Status = IN_PROGRESS  ──► OR rule = TRUE  ──► UEM marks app installed ✔
   (real installer finishes in background; Status later becomes COMPLETED)
 
 After onboarding / sync:
-  AsyncSfd.cmd runs installer synchronously
+  ..\AsyncSfd.cmd runs installer synchronously
   Original detection rule fires as normal  ──► UEM marks app installed ✔
 ```
 

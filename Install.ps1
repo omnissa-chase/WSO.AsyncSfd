@@ -1,4 +1,4 @@
-<#
+﻿<#
 .SYNOPSIS
     Manifest-driven installer for WorkspaceOne AsyncSFD.
 .DESCRIPTION
@@ -23,7 +23,7 @@ param(
     [switch]$Force
 )
 
-Set-StrictMode -Version Latest
+Set-StrictMode -Version 1.0
 $ErrorActionPreference = 'Stop'
 
 #region --- Globals -----------------------------------------------------------
@@ -66,11 +66,11 @@ function Resolve-InstallerPath {
         [hashtable]$Dictionary
     )
 
-    # Match the first $Token in the path and substitute from the dictionary
-    if ($Path -match '\$([^\\/\s]+)') {
-        $token = $Matches[1]
+    # Substitute every $Token placeholder in the path from the dictionary
+    foreach ($m in [regex]::Matches($Path, '\$([^\\/\s]+)')) {
+        $token = $m.Groups[1].Value
         if ($Dictionary.ContainsKey($token)) {
-            $Path = $Path.Replace($Matches[0], $Dictionary[$token])
+            $Path = $Path.Replace($m.Value, [string]$Dictionary[$token])
         }
     }
     return $Path
@@ -116,7 +116,7 @@ function Register-InstallerTask {
         [bool]$AutoStart         = $false
     )
 
-    # Idempotency — skip if task exists and -Force was not supplied
+    # Idempotency - skip if task exists and -Force was not supplied
     $existing = Get-ScheduledTask -TaskPath $TaskPath -TaskName $TaskName -ErrorAction SilentlyContinue
     if ($existing -and -not $Force) {
         Write-InstallerLog "Task '$TaskPath$TaskName' already exists. Use -Force to overwrite." -Level Warn
@@ -223,7 +223,7 @@ function Invoke-Installation {
     foreach ($step in $Module.Manifest) {
         $action = $step.PSObject.Properties.Name
         $stepIndex++
-        Write-InstallerLog "Step $stepIndex [$action] — $moduleName"
+        Write-InstallerLog "Step $stepIndex [$action] - $moduleName"
 
         # Files (CopyFiles / MoveFiles / RemoveFiles)
         if ($action -like '*Files') {
@@ -331,7 +331,7 @@ function Invoke-Installation {
             Invoke-HidePaths -HidePaths $paths -PathDictionary $pathDict
 
         } else {
-            Write-InstallerLog "Unknown manifest action '$action' — skipped." -Level Warn
+            Write-InstallerLog "Unknown manifest action '$action' - skipped." -Level Warn
         }
     }
 
